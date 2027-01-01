@@ -29,7 +29,7 @@
     seller-facing and shares the same dict upstream, so it keeps the plain
     "Free (BYOK)" text. #}
 {%- set _rate = (' | usage is billed by ' ~ provider_display_name ~ ' directly at ' ~ pricing_note) if pricing_note else '' %}
-  "list_price": {{ dict(list_price, description='Free ~ BYOK' ~ _rate) | tojson }},
+  "list_price": {{ list_price | merge({"description": 'Free ~ BYOK' ~ _rate}) | tojson }},
 {%- endif %}
   "user_access_interfaces": {
     "provider_api": {
